@@ -43,9 +43,9 @@ PRIVATE BY DESIGN
 Free and open source: https://github.com/ThevinduFernando2003/pocket-ledger
 ```
 
-**Screenshots** (1280×800 or 640×400): capture the popup and full-tab view with sample data. `docs/screenshots/full.png` is a starting point. Resize or pad to 1280×800.
+**Screenshots** (1280×800): `docs/store/screenshot-1-add.png`, `docs/store/screenshot-2-reports.png`
 
-**Small promo tile** (440×280): optional.
+**Small promo tile** (440×280): `docs/store/promo-tile-440x280.png`
 
 **Icon:** `icons/icon128.png`.
 
