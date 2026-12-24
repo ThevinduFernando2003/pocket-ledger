@@ -22,6 +22,18 @@ test('everyday expenses are categorised', () => {
   assert.equal(pick('new shoes'), 'expense:shopping');
 });
 
+test('Indian shops and apps are categorised', () => {
+  assert.equal(pick('UPI/ZOMATO/289'), 'expense:food');
+  assert.equal(pick('DMart'), 'expense:groceries');
+  assert.equal(pick('BigBasket'), 'expense:groceries');
+  assert.equal(pick('Blinkit'), 'expense:groceries');
+  assert.equal(pick('Zepto'), 'expense:groceries');
+  assert.equal(pick('Rapido to college'), 'expense:transport');
+  assert.equal(pick('Flipkart'), 'expense:shopping');
+  assert.equal(pick('Myntra'), 'expense:shopping');
+  assert.equal(pick('Flipkart refund'), 'income:refunds');
+});
+
 test('income is detected from the reason', () => {
   assert.equal(pick('salary'), 'income:salary');
   assert.equal(pick('December salary'), 'income:salary');
@@ -121,4 +133,13 @@ test('sri lanka shops, banks and utilities are categorised', () => {
   assert.equal(pick('HNB credit card'), 'expense:fees');
   assert.equal(pick('BOC loan payment'), 'expense:fees');
   assert.equal(pick('Seylan service charge'), 'expense:fees');
+});
+
+test('sri lanka: bank names do not turn income into fees, and gas goes to bills', () => {
+  assert.equal(pick('Salary to HNB account'), 'income:salary');
+  assert.equal(pick('BOC salary'), 'income:salary');
+  assert.equal(pick('Freelance payment to Commercial Bank'), 'income:business');
+  assert.equal(pick('Laugfs gas cylinder'), 'expense:bills');
+  assert.equal(pick('Litro gas refill'), 'expense:bills');
+  assert.equal(pick('Laugfs'), 'expense:groceries');
 });
