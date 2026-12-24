@@ -113,3 +113,33 @@ test('catalogue is consistent', () => {
     assert.ok(categoriesFor(t).some((c) => c.id === DEFAULT_CATEGORY[t]));
   }
 });
+
+test('sri lanka shops, banks and utilities are categorised', () => {
+  assert.equal(pick('Arpico'), 'expense:groceries');
+  assert.equal(pick('Glomark'), 'expense:groceries');
+  assert.equal(pick('Laugfs supermarket'), 'expense:groceries');
+  assert.equal(pick('Cargills Food City'), 'expense:groceries');
+  assert.equal(pick('Pizza Hut delivery'), 'expense:food');
+  assert.equal(pick('Ceypetco petrol'), 'expense:transport');
+  assert.equal(pick('LIOC diesel'), 'expense:transport');
+  assert.equal(pick('Dialog reload'), 'expense:bills');
+  assert.equal(pick('Mobitel data plan'), 'expense:bills');
+  assert.equal(pick('SLT broadband bill'), 'expense:bills');
+  assert.equal(pick('CEB electricity bill'), 'expense:bills');
+  assert.equal(pick('LECO bill'), 'expense:bills');
+  assert.equal(pick('Water Board bill'), 'expense:bills');
+  assert.equal(pick('ComBank bank charge'), 'expense:fees');
+  assert.equal(pick('Sampath bank charges'), 'expense:fees');
+  assert.equal(pick('HNB credit card'), 'expense:fees');
+  assert.equal(pick('BOC loan payment'), 'expense:fees');
+  assert.equal(pick('Seylan service charge'), 'expense:fees');
+});
+
+test('sri lanka: bank names do not turn income into fees, and gas goes to bills', () => {
+  assert.equal(pick('Salary to HNB account'), 'income:salary');
+  assert.equal(pick('BOC salary'), 'income:salary');
+  assert.equal(pick('Freelance payment to Commercial Bank'), 'income:business');
+  assert.equal(pick('Laugfs gas cylinder'), 'expense:bills');
+  assert.equal(pick('Litro gas refill'), 'expense:bills');
+  assert.equal(pick('Laugfs'), 'expense:groceries');
+});
